@@ -1,0 +1,105 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Barlow Condensed", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #ffffff;
+  --color-mist: #f4f8fc;
+  --color-surface-blue: #eaf1f8;
+  --color-line-blue: #d2e0ee;
+  --color-ink: #0b223d;
+  --color-muted-ink: #4b627b;
+  --color-uno-blue: #004c97;
+  --color-uno-blue-hover: #003a73;
+  --color-uno-azure: #0e6bc8;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #ffffff;
+    color: #0b223d;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #0b223d;
+    overflow-x: hidden;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    outline-color: #004c97;
+  }
+}
+
+.uno-emblem-watermark {
+  background-image: radial-gradient(
+      circle at 50% 42%,
+      rgba(255, 255, 255, 0.35) 0%,
+      rgba(255, 255, 255, 0.88) 58%,
+      rgba(255, 255, 255, 0.99) 85%
+    ),
+    url("/assets/aistudio/imf_db2635ee.png");
+  background-position: center 22%;
+  background-repeat: no-repeat;
+  background-size: min(560px, 76vw);
+  opacity: 0.08;
+  mix-blend-mode: multiply;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes ticker-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-dispatch-marquee {
+  animation: ticker-scroll 46s linear infinite;
+}
+
+.animate-dispatch-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-dispatch-marquee {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Clean light-blue scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f4f8fc;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b9cde2;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #004c97;
+}

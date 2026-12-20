@@ -1,0 +1,6 @@
+{
+  "name": "UNO Personnel Command",
+  "description": "3D global peacekeeping retirement and leave portal with spouse/relation proxy applications, live military news broadcasts, official status pop-ups, and an administrator control panel with automated approval email write-ups.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
